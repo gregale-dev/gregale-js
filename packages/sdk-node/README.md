@@ -4719,7 +4719,7 @@ bundle path or file URL, and `payload` is its flat Source Map v3 JSON text.
 Ship matching maps with the deployment and load them before creating the reporter.
 Original frames determine grouping, and raw bundle stacks remain available.
 Check `stats().mappedFrames` and `unmappedFrames` for mapping coverage. See
-[registration, bounds, and rollout](https://github.com/poyrazK/faas/blob/main/docs/issues-reference.md#deployment-local-node-source-maps).
+[registration, bounds, and rollout](https://gregale.dev/docs/issues-reference#deployment-local-node-source-maps).
 
 To discover maps automatically after a build, run
 `gregale-issue-source-maps dist dist/.gregale-issue-maps.json --replace` and ship
@@ -4729,17 +4729,17 @@ instead of `sourceMaps`. Initialization checks bundle hashes and resolves paths
 against the running deployment; capture never reads files. Build-time discovery
 removes embedded source content, supports local annotations and adjacent hidden
 maps, and rejects remote/inline references and mismatched artifacts. See
-[automatic discovery](https://github.com/poyrazK/faas/blob/main/docs/issues-reference.md#discover-source-maps-during-node-builds).
+[automatic discovery](https://gregale.dev/docs/issues-reference#discover-source-maps-during-node-builds).
 
 ## Reversible issue grouping
 
 Issue actions support `merge` with `target_issue_id` and `split` with
 `member_issue_id`. Canonical details expose `group_members`; occurrences and
-activity retain `original_issue_id`. See [manual grouping and retained history](https://github.com/poyrazK/faas/blob/main/docs/issues-reference.md#reversible-manual-grouping).
+activity retain `original_issue_id`. See [manual grouping and retained history](https://gregale.dev/docs/issues-reference#reversible-manual-grouping).
 
 Use `cause-chain-v1` to group wrapped exceptions by the deepest complete reported
 cause. The dashboard preserves the outer exception and cause chain. See
-[Issues cause-aware grouping](https://github.com/poyrazK/faas/blob/main/docs/issues-reference.md#cause-aware-grouping) for
+[Issues cause-aware grouping](https://gregale.dev/docs/issues-reference#cause-aware-grouping) for
 language semantics, incomplete chains, and compatibility.
 
 Issue reporters accept explicitly reported operational context. Create a separate collector for each request or job:
@@ -4751,7 +4751,7 @@ context.addBreadcrumb({ category: 'workflow', message: 'starting charge' });
 reporter.captureException(error, context.snapshot());
 ```
 
-Import `createIssueContext` from `@gregale/sdk-node`. The collector retains at most 16 entries and immutable snapshots; it does not collect data automatically. Only the operational tag allowlist is accepted. See [the Issues guide](https://github.com/poyrazK/faas/blob/main/docs/issues.md) for server sanitation, retention, tag search, and deployment source-map publication.
+Import `createIssueContext` from `@gregale/sdk-node`. The collector retains at most 16 entries and immutable snapshots; it does not collect data automatically. Only the operational tag allowlist is accepted. See [the Issues guide](https://gregale.dev/docs/issues) for server sanitation, retention, tag search, and deployment source-map publication.
 
 ### Adopt recovery budgets for existing callback backlog
 
