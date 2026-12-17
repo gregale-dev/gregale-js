@@ -27,7 +27,7 @@ answer `404 no such API route` (ADR-20261023115741).
 
 The SDK includes `verifyWebhook` for verifying signed outbound Gregale
 webhook requests. See
-[`docs/webhook-receiver-verification.md`](https://github.com/poyrazK/faas/blob/main/docs/webhook-receiver-verification.md)
+[`docs/webhook-receiver-verification.md`](https://gregale.dev/docs/webhook-receiver-verification)
 for usage and delivery-ID deduplication guidance.
 
 > **Heads-up: pre-1.0.** Version `0.1.0` is the pre-1.0 signal. The
